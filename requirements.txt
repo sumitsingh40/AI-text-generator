@@ -1,0 +1,6 @@
+transformers>=4.44.2
+torch>=2.2.0
+streamlit>=1.38.0
+safetensors>=0.4.4
+numpy>=1.26.4
+huggingface_hub>=0.24.6
