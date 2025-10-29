@@ -1,0 +1,113 @@
+AI SENTIMENT TEXT GENERATOR - WORKFLOW GUIDE
+==========================================
+
+PROJECT OVERVIEW
+---------------
+This AI Sentiment Text Generator analyzes the sentiment of input text and generates new text that matches that sentiment. The application uses natural language processing and machine learning to create coherent paragraphs that align with positive, negative, or neutral sentiments.
+
+PROJECT WORKFLOW
+---------------
+The application follows this workflow:
+
+1. USER INPUT: The user enters a prompt text in the Streamlit interface.
+
+2. SENTIMENT ANALYSIS: 
+   - The system analyzes the sentiment of the input text using two methods:
+     - VADER (Valence Aware Dictionary and sEntiment Reasoner) - A lexicon-based approach
+     - DistilBERT - A transformer-based model fine-tuned for sentiment classification
+   - The system combines results from both models to determine if the text is positive, negative, or neutral.
+
+3. TEXT GENERATION:
+   - Based on the detected sentiment (or manually selected sentiment), the system uses GPT-2 to generate text.
+   - Sentiment-specific prompts guide the generation process to ensure the output matches the desired sentiment.
+   - The system applies parameters like temperature and repetition penalty to control the quality of generated text.
+
+4. RESULT DISPLAY:
+   - The application displays the detected sentiment and the generated text.
+   - Users can copy the generated text for their use.
+
+PROJECT STRUCTURE
+----------------
+- app.py: The Streamlit frontend interface
+- sentiment_text_generator.py: Core functionality for sentiment analysis and text generation
+- requirements.txt: List of required Python packages
+- test_sentiment.py: Script to test the sentiment analysis functionality
+- README.md: Project documentation
+- WORKFLOW.txt: This file explaining workflow and setup
+
+HOW TO RUN THE PROJECT
+---------------------
+
+Prerequisites:
+- Python 3.7 or higher
+- pip (Python package installer)
+
+Setup and Running Instructions:
+
+1. Clone or download the project
+   - Ensure all files are in the same directory
+
+2. Set up a virtual environment (recommended)
+   
+   # Navigate to the project directory
+   cd "c:\AI text generator"
+   
+   # Create a virtual environment
+   python -m venv .venv
+   
+   # Activate the virtual environment
+   # On Windows:
+   .venv\Scripts\activate
+   
+
+3. Install dependencies
+   
+   pip install -r requirements.txt
+   
+
+4. Run the application
+   
+   python -m streamlit run app.py
+   
+
+5. Access the application
+   - The application should automatically open in your default web browser
+   - If not, open a browser and go to: http://localhost:8501
+
+USING THE APPLICATION
+-------------------
+
+1. Enter a prompt in the text area
+   - Example: "The future of artificial intelligence looks promising"
+
+2. Adjust settings (optional)
+   - In the sidebar, you can:
+     - Manually select a sentiment (positive, negative, neutral)
+     - Adjust the maximum text length
+
+3. Generate text
+   - Click the "Generate Text" button
+   - The system will analyze the sentiment and generate text
+
+4. View and use results
+   - See the detected sentiment
+   - Read the generated text
+   - Copy the text using the provided text area at the bottom
+
+TROUBLESHOOTING
+--------------
+
+- Missing dependencies: If you encounter errors about missing modules, ensure you've installed all dependencies with "pip install -r requirements.txt"
+- Model download issues: The first run may take longer as it downloads the required models
+- Memory issues: If you encounter memory errors, try reducing the maximum text length in the sidebar
+
+DEVELOPMENT AND TESTING
+---------------------
+
+- To test only the sentiment analysis component, run:
+  
+  python test_sentiment.py
+  
+
+- To modify the sentiment analysis or text generation behavior, edit the sentiment_text_generator.py file
+- To change the user interface, edit the app.py file
